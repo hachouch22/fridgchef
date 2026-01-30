@@ -52,9 +52,10 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
             os.remove(image_path)
 
 # تشغيل البوت
-if name == '__main__':
+if __name__ == '__main__':
     app = Application.builder().token(TELEGRAM_TOKEN).build()
     app.add_handler(CommandHandler("start", start))
     app.add_handler(MessageHandler(filters.PHOTO, handle_photo))
     print("البوت ينبض بالحياة...")
+
     app.run_polling()
